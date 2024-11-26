@@ -1,13 +1,8 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import Sidebar from "./Sidebar";
+import React, { useEffect } from "react";
 import DashboardLayout from "./DashboardLayout";
 import { useLazyGetTopStatsQuery } from "@/lib/features/overview";
 import { DonutChart } from "@mantine/charts";
-import { useLazyGetCandidateStatsQuery } from "@/lib/features/candidate";
-import Spinner from "./Spinner";
 import Votes from "./Votes";
 
 type Props = {};
