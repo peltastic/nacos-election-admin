@@ -75,6 +75,8 @@ const CandidatesPage = (props: Props) => {
     getAllCandidates();
   }, []);
 
+  if (getCandidatesRes.data) console.log(getCandidatesRes.data);
+
   useEffect(() => {
     if (isSuccess) {
       if (data.status) {

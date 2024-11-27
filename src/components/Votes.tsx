@@ -6,6 +6,10 @@ import VoteImg from "/public/assets/vote-img.jpg";
 import Image from "next/image";
 import Vote from "./Vote";
 import VoteSkeleton from "./VoteSkeleton";
+import {
+  OfficesTableData,
+  useLazyGetOfficesQuery,
+} from "@/lib/features/offices";
 
 interface Props {
   total_votes: string | undefined;
@@ -13,28 +17,48 @@ interface Props {
 
 const Votes = ({ total_votes }: Props) => {
   const [getCandidateStats, result] = useLazyGetCandidateStatsQuery();
+  const [getAllOffices, { data, isSuccess, isFetching }] =
+    useLazyGetOfficesQuery();
 
   useEffect(() => {
+    getAllOffices();
     getCandidateStats("1");
   }, []);
 
-  const offices = [
-    "President",
-    "Vice President",
-    "General Secretary",
-    "Financial Secretary",
-    "Public Relations Officer",
-  ];
+  if (result.data) console.log(result.data);
+
+  const [offices, setOffices] = useState<OfficesTableData[]>([]);
+
+  useEffect(() => {
+    if (isSuccess) {
+      setOffices(data.payload.table_data);
+    }
+  }, [isFetching]);
+
+  const officeNames = [...offices]
+    .sort((a, b) => parseInt(a.id) - parseInt(b.id))
+    .map((el) => el.name);
+
+  // const offices = [
+  //   "President",
+  //   "Vice President",
+  //   "General Secretary",
+  //   "Financial Secretary",
+  //   "Public Relations Officer",
+  // ];
 
   const [office, setOffice] = useState("0");
 
   const changeOffice = async (direction: "forward" | "backward") => {
+    const officesLength = offices.length;
+
     if (direction === "forward") {
-      const newOffice = (parseInt(office) + 1) % 5;
+      const newOffice = (parseInt(office) + 1) % officesLength;
       setOffice(newOffice.toString());
       await getCandidateStats((newOffice + 1).toString());
     } else {
-      const newOffice = office !== "0" ? (parseInt(office) - 1) % 5 : 4;
+      const newOffice =
+        office !== "0" ? (parseInt(office) - 1) % officesLength : 4;
       setOffice(newOffice.toString());
       await getCandidateStats((newOffice + 1).toString());
     }
@@ -92,7 +116,7 @@ const Votes = ({ total_votes }: Props) => {
             <IoIosArrowBack />
           </div>
           <p className="text-sm text-[#f9f9f970]">
-            {offices[parseInt(office)]}
+            {officeNames[parseInt(office)]}
           </p>
           <div
             className="cursor-pointer"
