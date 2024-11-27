@@ -148,7 +148,7 @@ const UpdateCandidateModal = (props: Props) => {
               defaultValue={result.data?.payload.offices_id}
               value={dropdownValue.office}
               onChange={(e) => {
-                console.log(e);
+                // console.log(e);
                 setDropdownValue({
                   ...dropdownValue,
                   office: e,

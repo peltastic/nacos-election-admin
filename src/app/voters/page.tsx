@@ -3,7 +3,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import React, { useEffect } from "react";
 
 import { useState } from "react";
-import { FileButton, Button, Group, Text, Skeleton } from "@mantine/core";
+import { FileButton, Group } from "@mantine/core";
 import {
   useBulkUploadVotersMutation,
   useLazyGetAllVoterQuery,
@@ -11,7 +11,6 @@ import {
 import Spinner from "@/components/Spinner";
 import { notifications } from "@mantine/notifications";
 import { errorColor, successColor } from "@/utils/constants";
-import { useProtectRoute } from "@/hooks/useProtectRoute";
 
 type Props = {};
 const voters_data = [
@@ -159,6 +158,7 @@ const VoterPage = (props: Props) => {
                     length: Math.floor(result.data.payload.length / 10) + 1,
                   }).map((el, index) => (
                     <button
+                      key={index}
                       onClick={() => {
                         getAllVoters({
                           len: 10,

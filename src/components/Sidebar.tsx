@@ -1,5 +1,4 @@
 import { useProtectRoute } from "@/hooks/useProtectRoute";
-import { setAuthStatus } from "@/lib/slices/authSlice";
 import { setUserInfo } from "@/lib/slices/userSlice";
 import { successColor } from "@/utils/constants";
 import { removeCookie } from "@/utils/storage";
@@ -37,7 +36,7 @@ const Sidebar = (props: Props) => {
     <nav className="bg-[#22222266] w-[20%] rounded-md text-white">
       <ul className="px-6 space-y-6 py-8">
         {pages.map((el) => (
-          <Link href={el.link}>
+          <Link href={el.link} key={el.name}>
             <li
               className={`${
                 path === el.link ? "bg-black" : ""
@@ -66,7 +65,7 @@ const Sidebar = (props: Props) => {
             });
             router.push("/");
           }}
-          className="  py-3 rounded-md flex items-center px-6 cursor-pointer hover:bg-black"
+          className="  py-3 rounded-md flex items-center px-4 cursor-pointer hover:bg-black"
         >
           <p className="mr-2">Logout</p>
           <CiLogout />

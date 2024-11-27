@@ -4,8 +4,8 @@ import React, { useEffect, useState } from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import VoteImg from "/public/assets/vote-img.jpg";
 import Image from "next/image";
-import Spinner from "./Spinner";
 import Vote from "./Vote";
+import VoteSkeleton from "./VoteSkeleton";
 
 interface Props {
   total_votes: string | undefined;
@@ -39,15 +39,19 @@ const Votes = ({ total_votes }: Props) => {
       await getCandidateStats((newOffice + 1).toString());
     }
   };
+
+  const sortedByVotes = result.data
+    ? [...result.data?.payload].sort(
+        (a, b) => parseInt(a.total_votes) - parseInt(b.total_votes)
+      )
+    : null;
+
   return (
     <div className="w-[40%] text-white">
       <div className=" flex bg-[#22222266] px-6 py-4 rounded-xl items-center">
         <div className="w-[60%] text-lg">
           <h1 className="font-semibold mb-2">Ongoing Elections</h1>
           <p className="text-[#f9f9f970] mb-6">President Student Council</p>
-          <button className="bg-blue-600 text-white font-semibold py-2 px-4 rounded-md">
-            Vote Now
-          </button>
         </div>
         <div className="w-[40%] rounded-xl overflow-hidden">
           <Image src={VoteImg} alt="vote-img" />
@@ -64,12 +68,11 @@ const Votes = ({ total_votes }: Props) => {
         </div>
         <div className="flex flex-col items-center">
           {result.isFetching ? (
-            <div className="w-[1rem] py-1">
-              <Spinner />
-            </div>
+            <VoteSkeleton />
           ) : (
-            result.data?.payload.map((el, index) => (
+            sortedByVotes?.map((el, index) => (
               <Vote
+                key={index}
                 index={index}
                 candidate_id={el.candidate_id}
                 firstname={el.firstname}

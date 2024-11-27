@@ -2,7 +2,6 @@
 import DashboardLayout from "@/components/DashboardLayout";
 import Spinner from "@/components/Spinner";
 import UpdateCandidateModal from "@/components/UpdateCandidateModal";
-import { useProtectRoute } from "@/hooks/useProtectRoute";
 import {
   IGetSingleCandidateResponse,
   useLazyGetAllCandidatesQuery,
@@ -11,14 +10,7 @@ import {
 import { useLazyGetOfficesQuery } from "@/lib/features/offices";
 import { useLazyGetAllVoterQuery } from "@/lib/features/voters";
 import { errorColor, successColor } from "@/utils/constants";
-import {
-  AspectRatio,
-  Button,
-  FileButton,
-  Group,
-  Modal,
-  Select,
-} from "@mantine/core";
+import { AspectRatio, FileButton, Group, Modal, Select } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import Image from "next/image";
@@ -27,16 +19,16 @@ import { FaUser } from "react-icons/fa6";
 
 type Props = {};
 
-const candidate_data = [
-  {
-    firstname: "Ifeoluwa",
-    lastname: "Akinwusi",
-    middlename: "Samuel",
-    office: "Vice President",
-    voters_path:
-      "http://localhost:8080/uploads/voters/1727757803_d81b0e16f4ae8961d236.jpg",
-  },
-];
+// const candidate_data = [
+//   {
+//     firstname: "Ifeoluwa",
+//     lastname: "Akinwusi",
+//     middlename: "Samuel",
+//     office: "Vice President",
+//     voters_path:
+//       "http://localhost:8080/uploads/voters/1727757803_d81b0e16f4ae8961d236.jpg",
+//   },
+// ];
 
 const CandidatesPage = (props: Props) => {
   const [file, setFile] = useState<File | null>(null);

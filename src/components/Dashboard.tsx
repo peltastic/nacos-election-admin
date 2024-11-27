@@ -50,60 +50,65 @@ const Dashboard = (props: Props) => {
           {data ? (
             <div className="text-white flex flex-col gap-8">
               <div className="flex flex-col items-center gap-4">
-                <DonutChart
-                  data={[
-                    {
-                      name: "Registered Voters",
-                      value: parseInt(data.payload.total_voters),
-                      color: "green",
-                    },
-                  ]}
-                  chartLabel={data?.payload.total_voters}
-                  size={80}
-                  thickness={15}
-                  strokeColor="#22222266"
-                />
+                <div className="bg-white rounded-full">
+                  <DonutChart
+                    data={[
+                      {
+                        name: "Registered Voters",
+                        value: parseInt(data.payload.total_voters),
+                        color: "green",
+                      },
+                    ]}
+                    chartLabel={data?.payload.total_voters}
+                    size={80}
+                    thickness={15}
+                    strokeColor="#22222266"
+                  />
+                </div>
                 <p className="">Total number of registered voters</p>
               </div>
               <div className="flex flex-col items-center gap-4">
-                <DonutChart
-                  data={[
-                    {
-                      name: "Total number of Voters",
-                      value: parseInt(data.payload.total_votes),
-                      color: "green",
-                    },
-                  ]}
-                  chartLabel={data?.payload.total_votes}
-                  size={80}
-                  thickness={15}
-                  strokeColor="#22222266"
-                />
+                <div className="bg-white rounded-full">
+                  <DonutChart
+                    data={[
+                      {
+                        name: "Total number of Voters",
+                        value: parseInt(data.payload.total_votes),
+                        color: "green",
+                      },
+                    ]}
+                    chartLabel={data?.payload.total_votes}
+                    size={80}
+                    thickness={15}
+                    strokeColor="#22222266"
+                  />
+                </div>
                 <p className="">Total number of votes</p>
               </div>
               <div className="flex flex-col items-center gap-4">
-                <DonutChart
-                  data={[
-                    {
-                      name: "Active Voters",
-                      value: parseInt(data.payload.active_voters),
-                      color: "green",
-                    },
-                    {
-                      name: "Inactive Voters",
-                      value:
-                        parseInt(data.payload.total_voters) -
-                        parseInt(data.payload.active_voters),
-                      color: "red",
-                    },
-                  ]}
-                  chartLabel={data?.payload.active_voters}
-                  size={80}
-                  thickness={15}
-                  strokeColor="#22222266"
-                  color="red"
-                  labelColor="#00ffc89f"
-                />
+                <div className="bg-white rounded-full">
+                  <DonutChart
+                    data={[
+                      {
+                        name: "Active Voters",
+                        value: parseInt(data.payload.active_voters),
+                        color: "green",
+                      },
+                      {
+                        name: "Inactive Voters",
+                        value:
+                          parseInt(data.payload.total_voters) -
+                          parseInt(data.payload.active_voters),
+                        color: "red",
+                      },
+                    ]}
+                    chartLabel={data?.payload.active_voters}
+                    size={80}
+                    thickness={15}
+                    strokeColor="#22222266"
+                    color="red"
+                  />
+                </div>
                 <p className="">Active voters</p>
               </div>
             </div>

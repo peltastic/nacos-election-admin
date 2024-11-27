@@ -1,12 +1,9 @@
 "use client";
-import Dashboard from "@/components/Dashboard";
 import Input from "@/components/Input";
 import Spinner from "@/components/Spinner";
 import { useLoginAdminMutation } from "@/lib/features/auth";
-import { Button } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { Formik } from "formik";
-import Image from "next/image";
 import { useEffect } from "react";
 import { setTokenCoookie } from "@/utils/storage";
 import { useDispatch } from "react-redux";

@@ -1,6 +1,7 @@
 import { IGetCandidateStatsResponse } from "@/lib/features/candidate";
 import Image from "next/image";
 import React from "react";
+import { FaUser } from "react-icons/fa6";
 
 interface Props extends IGetCandidateStatsResponse {
   index: number;
@@ -19,9 +20,23 @@ const Vote = ({
       key={candidate_id}
       className="flex px-4 py-4 rounded-md items-center mb-4 bg-black w-full"
     >
-      <div className="w-[4rem] h-[4rem] bg-slate-100 mr-4 rounded-md">
-        {/* <Image src={voters_path} alt={lastname} /> */}
-      </div>
+      {voters_path ? (
+        <div className="w-[4rem] h-[4rem] mr-4 relative">
+          <Image
+            className="rounded-md object-cover"
+            src={voters_path}
+            alt={lastname}
+            fill={true}
+            sizes="70px"
+            // width={0}
+            // height={0}
+          />
+        </div>
+      ) : (
+        <div className="w-[4rem] h-[4rem] grid place-items-center mr-4 rounded-md">
+          <FaUser size={50} />
+        </div>
+      )}
       <div className="mr-auto">
         <p className="font-semibold">{firstname + " " + lastname}</p>
         <p className="text-[#f9f9f970] text-sm">
