@@ -25,8 +25,6 @@ const Votes = ({ total_votes }: Props) => {
     getCandidateStats("1");
   }, []);
 
-  if (result.data) console.log(result.data);
-
   const [offices, setOffices] = useState<OfficesTableData[]>([]);
 
   useEffect(() => {
