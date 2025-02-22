@@ -11,6 +11,7 @@ import {
 import Spinner from "@/components/Spinner";
 import { notifications } from "@mantine/notifications";
 import { errorColor, successColor } from "@/utils/constants";
+import { FaRegTrashAlt } from "react-icons/fa";
 
 type Props = {};
 const voters_data = [
@@ -78,6 +79,27 @@ const VoterPage = (props: Props) => {
       }
     }
   }, [isError, isSuccess]);
+
+  const [selectedVoters, setSelectedVoters] = useState<string[]>([]);
+
+  const handleSelectVoter = (id: string) => {
+    if (selectedVoters.includes(id)) {
+      setSelectedVoters(selectedVoters.filter((el) => el !== id));
+    } else {
+      setSelectedVoters([...selectedVoters, id]);
+    }
+  };
+
+  const isVoterSelected = (id: string) => {
+    return selectedVoters.includes(id);
+  };
+
+  const [showMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const handleDeleteMultipleVoters = async () => {};
+
+  const [showSingleDeleteModal, setShowSingleDeleteModal] = useState(false);
+  const handleDeleteSingleVoter = async () => {};
+
   return (
     <div className="py-[5rem] px-[3rem] text-white">
       <DashboardLayout>
@@ -123,6 +145,20 @@ const VoterPage = (props: Props) => {
           <div className="mt-[3.5rem]">
             <h1 className="font-bold text-2xl">Registered Voters</h1>
 
+            {selectedVoters.length ? (
+              <div className="flex justify-between items-center mt-4">
+                <p className="text-lg">
+                  Selected Voters: {selectedVoters.length}
+                </p>
+                <button
+                  onClick={() => setShowMultipleDeleteModal(true)}
+                  className="py-2 px-4 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors duration-300"
+                >
+                  Delete
+                </button>
+              </div>
+            ) : null}
+
             <div className="">
               {result.isFetching ? (
                 <div className="mt-[2rem]">
@@ -139,6 +175,14 @@ const VoterPage = (props: Props) => {
                       key={el.id}
                       className="bg-[#22222266] cursor-pointer w-full flex items-center rounded-md px-6 py-6 mb-6"
                     >
+                      <input
+                        type="checkbox"
+                        className="mr-4 h-6 w-6 text-blue-600 bg-gray-300 rounded border-gray-300 focus:ring-blue-500"
+                        checked={isVoterSelected(el.matric_number)}
+                        onClick={(e) => {
+                          handleSelectVoter(el.matric_number);
+                        }}
+                      />
                       <div className="mr-auto">
                         <p className="mb-2">
                           {el.firstname}&nbsp;
@@ -147,12 +191,50 @@ const VoterPage = (props: Props) => {
                         <p className="text-[#b3b3b386]">{el.email}</p>
                       </div>
                       <div className="">{el.matric_number}</div>
+                      <div className="ml-4 my-auto">
+                        <button
+                          onClick={() => setShowSingleDeleteModal(true)}
+                          className="text-red-600 hover:text-red-800 "
+                        >
+                          <FaRegTrashAlt size="20" />
+                        </button>
+                      </div>
+
+                      {showSingleDeleteModal ? (
+                        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+                          <div className="bg-white p-6 rounded-md shadow-md text-black">
+                            <h2 className="text-xl font-bold mb-4">
+                              Delete Voter
+                            </h2>
+                            <p>
+                              Are you sure you want to delete this voter "
+                              {el.matric_number}"?
+                            </p>
+                            <div className="mt-4 flex justify-end">
+                              <button
+                                onClick={() => {
+                                  setShowSingleDeleteModal(false);
+                                }}
+                                className="py-2 px-4 bg-gray-300 text-black rounded-md mr-2"
+                              >
+                                Cancel
+                              </button>
+                              <button
+                                onClick={handleDeleteSingleVoter}
+                                className="py-2 px-4 bg-red-600 text-white rounded-md"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
                   ))}
                 </div>
               )}
             </div>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
               {result.data
                 ? Array.from({
                     length: Math.floor(result.data.payload.length / 10) + 1,
@@ -171,9 +253,9 @@ const VoterPage = (props: Props) => {
                       }}
                       className={`${
                         paginationData.start === index * 10
-                          ? "bg-blue-400"
-                          : "bg-blue-500"
-                      }  px-4 py-1 mr-2`}
+                          ? "bg-blue-600 text-white"
+                          : "bg-gray-300 text-black"
+                      } px-4 py-2 rounded-md transition-colors duration-300 hover:bg-blue-500 hover:text-white`}
                     >
                       {index + 1}
                     </button>
@@ -182,6 +264,40 @@ const VoterPage = (props: Props) => {
             </div>
           </div>
         </div>
+
+        {showMultipleDeleteModal ? (
+          <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+            <div className="bg-white p-6 rounded-md shadow-md text-black">
+              <h2 className="text-xl font-bold mb-4">Delete Voters</h2>
+              <p>
+                Do you want to delete these voters{" "}
+                {JSON.stringify(
+                  selectedVoters.length > 5
+                    ? selectedVoters.slice(0, 5).concat("...")
+                    : selectedVoters
+                )}
+                ?
+              </p>
+              <div className="mt-4 flex justify-end">
+                <button
+                  onClick={() => {
+                    setSelectedVoters([]);
+                    setShowMultipleDeleteModal(false);
+                  }}
+                  className="py-2 px-4 bg-gray-300 text-black rounded-md mr-2"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleDeleteMultipleVoters}
+                  className="py-2 px-4 bg-red-600 text-white rounded-md"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </DashboardLayout>
     </div>
   );

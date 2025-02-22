@@ -20,7 +20,7 @@ export default function Home() {
   useEffect(() => {
     if (isError) {
       notifications.show({
-        message: (error as any).data?.message || "Somerthing went wrong",
+        message: (error as any).data?.message || "Something went wrong",
         color: errorColor,
       });
     }
