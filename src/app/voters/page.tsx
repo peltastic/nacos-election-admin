@@ -24,6 +24,8 @@ const voters_data = [
     status: "1",
     voters_path: null,
     created_at: "2024-09-29 08:58:12",
+    username: "samuel192",
+    password: "password123"
   },
   {
     id: "61",
@@ -35,6 +37,8 @@ const voters_data = [
     status: "1",
     voters_path: null,
     created_at: "2024-09-29 08:58:12",
+    username: "iyanuoluwa",
+    password: "password456"
   },
 ];
 
@@ -145,6 +149,8 @@ const VoterPage = (props: Props) => {
                           {el.lastname}
                         </p>
                         <p className="text-[#b3b3b386]">{el.email}</p>
+                        <p className="text-[#b3b3b386]">Username: {el.username}</p>
+                        <p className="text-[#b3b3b386]">Password: ********</p>
                       </div>
                       <div className="">{el.matric_number}</div>
                     </div>
