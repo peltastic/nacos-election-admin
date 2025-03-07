@@ -8,6 +8,8 @@ export interface IGetSingleVoterResponse {
   lastname: string;
   email: string;
   matric_number: string;
+  username: string;
+  password:string;
 }
 export interface IGetAllVotersResponse {
   status: boolean;
