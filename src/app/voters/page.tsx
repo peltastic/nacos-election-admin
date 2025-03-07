@@ -52,7 +52,7 @@ const VoterPage = (props: Props) => {
     useBulkUploadVotersMutation();
   const [paginationData, setPaginatioData] = useState({
     start: 0,
-    len: 10,
+    len: 100,
   });
   const [showTemplate, setShowTemplate] = useState(false);
 
