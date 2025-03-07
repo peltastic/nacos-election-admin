@@ -272,22 +272,22 @@ const VoterPage = (props: Props) => {
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {result.data
                 ? Array.from({
-                    length: Math.floor(result.data.payload.length / 10) + 1,
+                    length: Math.floor(result.data.payload.length / 100) + 1,
                   }).map((el, index) => (
                     <button
                       key={index}
                       onClick={() => {
                         getAllVoters({
-                          len: 10,
-                          start: index * 10,
+                          len: 100,
+                          start: index * 100,
                         });
                         setPaginatioData({
                           ...paginationData,
-                          start: index * 10,
+                          start: index * 100,
                         });
                       }}
                       className={`${
-                        paginationData.start === index * 10
+                        paginationData.start === index * 100
                           ? "bg-blue-600 text-white"
                           : "bg-gray-300 text-black"
                       } px-4 py-2 rounded-md transition-colors duration-300 hover:bg-blue-500 hover:text-white`}
