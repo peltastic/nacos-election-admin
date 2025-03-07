@@ -10,10 +10,14 @@ import { useDispatch } from "react-redux";
 import { setUserInfo } from "@/lib/slices/userSlice";
 import { useRouter } from "next/navigation";
 import { errorColor, successColor } from "@/utils/constants";
+import { useState } from "react";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 export default function Home() {
   const dispatch = useDispatch();
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
+
   const [loginAdmin, { isLoading, isError, isSuccess, error, data }] =
     useLoginAdminMutation();
 
@@ -70,17 +74,30 @@ export default function Home() {
                 value={values.username}
                 onBlur={handleBlur}
 
-              />
-              <Input
-                placeholder=""
-                name="password"
-                changed={handleChange}
-                className="py-2 px-2 w-full outline-none text-black bg-white/20 border border-white/30 rounded-md backdrop-blur-sm"
-                label="Password"
-                onBlur={handleBlur}
-                value={values.password}
-                type="password"
-              />
+              <div className="mt-6 relative w-full">
+                <Input
+                  placeholder=""
+                  name="password"
+                  changed={handleChange}
+                  className="py-2 px-2 w-full outline-none text-black"
+                  label="Password"
+                  onBlur={handleBlur}
+                  value={values.password}
+                  type={showPassword ? "text" : "password"}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-[70%] transform -translate-y-1/2 text-gray-500"
+                >
+                  {showPassword ? (
+                    <AiOutlineEyeInvisible size={24} />
+                  ) : (
+                    <AiOutlineEye size={24} />
+                  )}
+                </button>
+              </div>
+             />
               <button
                 disabled={isLoading}
                 type="submit"

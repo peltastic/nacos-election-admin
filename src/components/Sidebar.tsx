@@ -24,6 +24,10 @@ const pages = [
     name: "Candidates",
     link: "/candidates",
   },
+  {
+    name: "Notifications",
+    link: "/notifications",
+  },
 ];
 
 const Sidebar = (props: Props) => {
