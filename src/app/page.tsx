@@ -73,7 +73,7 @@ export default function Home() {
                 name="username"
                 value={values.username}
                 onBlur={handleBlur}
-
+              />
               <div className="mt-6 relative w-full">
                 <Input
                   placeholder=""
@@ -97,15 +97,19 @@ export default function Home() {
                   )}
                 </button>
               </div>
-             />
+
               <button
                 disabled={isLoading}
                 type="submit"
                 className="disabled:opacity-50 font-semibold bg-blue-400 px-5 py-2 w-full rounded-md flex justify-center items-center transition duration-300 hover:bg-blue-500"
               >
-                {isLoading ?   <div className="w-[1rem] py-1">
+                {isLoading ? (
+                  <div className="w-[1rem] py-1">
                     <Spinner />
-                  </div> : "Login"}
+                  </div>
+                ) : (
+                  "Login"
+                )}
               </button>
             </form>
           )}
