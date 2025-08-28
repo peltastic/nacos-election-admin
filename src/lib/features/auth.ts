@@ -28,7 +28,7 @@ export const authApi = createApi({
       }
     >({
       query: (body) => ({
-        url: "https://election.thearlyearschoolimited.com/web/authenticate",
+        url: config.API_URL,
         method: "POST",
         body,
         headers: {
