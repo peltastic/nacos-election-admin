@@ -28,7 +28,7 @@ export const authApi = createApi({
       }
     >({
       query: (body) => ({
-        url: `${config.API_URL}`,
+        url: `/web/authenticate`,
         method: "POST",
         body,
         headers: {
